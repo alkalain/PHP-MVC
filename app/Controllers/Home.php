@@ -1,27 +1,32 @@
 <?php
 
 require_once 'app/Models/Article.php';
+require_once 'app/View.php';
 
 class Home
 {
   function index()
-  {
-    $article_model = new Article();
+{
+  $article_model = new Article();
+  $articles = $article_model->list();
 
-    $articles = $article_model->list();
-    require "resources/views/template.php";
-  }
+  $view_aside = new View([],['form' => 'articles/form',
+  'blocks'=> ['blocks/link_get_parameters','blocks/link_session_variables']],'aside', false);
 
+  new View(['articles' => $articles], ['content' => 'articles/list', 'aside' => $view_aside]);
+}
 
 function add()
 {
-  if(isset($_POST['ajout_article'])) {
-    $article_model = new Article();
-    $article_model->add($_POST);
-  }
+      if (isset($_POST['ajout_article'])) {
 
-  $articles = $article_model->list();
-  require "resources/views/template.php";
+        $article_model = new Article();
+
+        $article_model->add($_POST);
+
+    }
+
+    $this->index();
 }
 }
 ?>
